@@ -17,12 +17,13 @@ import mindustry.ui.dialogs.SettingsMenuDialog.SettingsTable.*;
 
 import static mindustry.Vars.*;
 
-/** The "PvP Helper" category in the game's settings menu. All mod settings live here. */
+/** PvP Helper page under PProton Mods. */
 public class PvPSettings{
     private static @Nullable SettingsTable table;
+    static mindustry.ui.dialogs.BaseDialog page;
 
     public static void init(){
-        ui.settings.addCategory(Core.bundle.get("pvphelper.settings.category", "PvP Helper"), Icon.modePvp, table -> {
+        page = ModSettings.register(Core.bundle.get("pvphelper.settings.category", "PvP Helper"), Icon.modePvp, table -> {
             PvPSettings.table = table;
 
             table.sliderPref(MinimapScale.setting, MinimapScale.def, MinimapScale.min, MinimapScale.max, MinimapScale.step,

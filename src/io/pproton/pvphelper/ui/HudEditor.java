@@ -88,6 +88,7 @@ public class HudEditor extends Dialog{
 
         if(instance == null) instance = new HudEditor();
 
+        PvPSettings.page.hide();
         ui.settings.hide();
         if(ui.paused.isShown()) ui.paused.hide();
         //the HUD can be hidden with a key; the editor is useless without it

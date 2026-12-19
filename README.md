@@ -14,7 +14,7 @@ It helps you read the match, manage your economy and army, and make better decis
 
 ## Features
 
-All options are in **Settings → PvP Helper**. Out of the box the game looks like vanilla, and you turn on what you want.
+All options are in **Settings → PProton Mods → PvP Helper**. Out of the box the game looks like vanilla, and you turn on what you want.
 
 ### Minimap
 
