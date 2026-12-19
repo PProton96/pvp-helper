@@ -35,6 +35,7 @@ public class PvPHelper extends Mod{
             MinimapPosition.init();
             WheelKeys.load();
             SchematicWheel.init();
+            WheelServers.init();
             MinimapControl.init();
         });
     }

@@ -35,7 +35,9 @@ All options are in **Settings → PvP Helper**. Out of the box the game looks li
 - Hold **G** (rebindable) to open a wheel of 6 bundles, then pick a schematic by clicking it or by releasing the key.
 - Each bundle has an icon or a short text label (up to 8 characters).
 - Presets: keep several wheels and switch between them with a keybind.
-- Editor: preset list, schematic picker, icon picker and drag-to-reorder.
+- Groups: sort presets into groups, for example one per gamemode. "Next preset" stays inside the active group, and a second keybind switches groups. Each group remembers its last preset.
+- Server binding: bind a group to server addresses (`host` or `host:port`), and joining that server switches to it.
+- Editor: a folder-like tree of groups and presets with drag and drop, copy and paste of presets, a schematic picker, an icon picker and drag-to-reorder.
 - Options: wheel and preview size (with a real-size preview), columns and rows, when to show schematic names, and a thin scroll bar toggle.
 - Respects the server: if schematics are disabled, you get the vanilla message.
 
@@ -54,6 +56,7 @@ Under **Settings → Controls → PvP Helper**:
 | Schematic wheel (hold) | G |
 | Schematic wheel editor | unbound |
 | Next schematic wheel preset | unbound |
+| Next schematic wheel group | unbound |
 
 ## Requirements
 

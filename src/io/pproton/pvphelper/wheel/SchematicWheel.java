@@ -54,7 +54,7 @@ public class SchematicWheel{
         wheel = new HexWheel();
         wheel.tracking = true;
         wheel.icons = i -> WheelData.active().bundles[i].icon;
-        wheel.label = () -> WheelData.active().name;
+        wheel.label = WheelData::displayName;
         //never blocks the world; the panel is the only clickable part
         wheel.touchable = Touchable.disabled;
 
@@ -78,7 +78,13 @@ public class SchematicWheel{
         boolean free = !Core.scene.hasField() && !Core.scene.hasDialog() && !(state.isGame() && ui.chatfrag.shown());
 
         if(free && Core.input.keyTap(WheelKeys.cycle)){
-            cycle();
+            WheelData.cyclePreset();
+            switched();
+        }
+
+        if(free && Core.input.keyTap(WheelKeys.group)){
+            WheelData.cycleGroup();
+            switched();
         }
 
         if(free && Core.input.keyTap(WheelKeys.editor)){
@@ -139,18 +145,22 @@ public class SchematicWheel{
         }
     }
 
-    private static void cycle(){
-        WheelData.Preset preset = WheelData.cycle();
+    /** The active preset changed by a key: say which one it is now, and refresh an open wheel. */
+    private static void switched(){
+        toast();
+        if(open) shownBundle = -2;
+    }
 
-        String text = Core.bundle.has("pvphelper.wheel.cycled") ? Core.bundle.format("pvphelper.wheel.cycled", preset.name) : "Schematic wheel: " + preset.name;
+    /** Shows "Schematic wheel: Group / Preset". Also used when a server binding switches the group. */
+    static void toast(){
+        String name = WheelData.displayName();
+        String text = Core.bundle.has("pvphelper.wheel.cycled") ? Core.bundle.format("pvphelper.wheel.cycled", name) : "Schematic wheel: " + name;
         //the toast removes itself in the main menu, the fade works everywhere
         if(state.isGame()){
             ui.showInfoToast(text, toastTime);
         }else{
             ui.showInfoFade(text, toastTime);
         }
-
-        if(open) shownBundle = -2;
     }
 
     private static void updateOpen(){

@@ -15,8 +15,10 @@ public class WheelKeys{
     public static KeyBind wheel;
     /** Opens the wheel editor. */
     public static KeyBind editor;
-    /** Switches to the next preset. */
+    /** Switches to the next preset of the active group. */
     public static KeyBind cycle;
+    /** Switches to the next group that has presets. */
+    public static KeyBind group;
 
     private static boolean registered;
 
@@ -26,6 +28,7 @@ public class WheelKeys{
         wheel = KeyBind.add("pvphelper_wheel", KeyCode.g, category);
         editor = KeyBind.add("pvphelper_wheel_editor", KeyCode.unset, category);
         cycle = KeyBind.add("pvphelper_wheel_cycle", KeyCode.unset, category);
+        group = KeyBind.add("pvphelper_wheel_group", KeyCode.unset, category);
         load();
     }
 
@@ -34,5 +37,6 @@ public class WheelKeys{
         wheel.load();
         editor.load();
         cycle.load();
+        group.load();
     }
 }

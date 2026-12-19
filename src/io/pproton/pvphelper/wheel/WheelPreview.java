@@ -36,7 +36,7 @@ public class WheelPreview{
             wheel = new HexWheel();
             wheel.tracking = false;
             wheel.icons = i -> WheelData.active().bundles[i].icon;
-            wheel.label = () -> WheelData.active().name;
+            wheel.label = WheelData::displayName;
             root.addChild(wheel);
         }
         //on top of the editor dialog
