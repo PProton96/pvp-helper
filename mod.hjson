@@ -12,7 +12,7 @@ main: "io.pproton.pvphelper.PvPHelper"
 #the mod description as seen in the mod dialog
 description: "A client-side training aid for Mindustry PvP. Helps you learn to read the match, manage your economy and army, and make better decisions under pressure. Works on vanilla servers: it adds no content and only changes what you see."
 
-version: 0.1.0
+version: 0.2.0
 
 #the minimum game build required to run this mod
 minGameVersion: 160.3

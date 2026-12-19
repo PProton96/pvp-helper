@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   buildJar:
+    if: ${{ !contains(github.event.release.assets.*.name, 'pvp-helper.jar') }}
     runs-on: ubuntu-latest
 
     steps:
